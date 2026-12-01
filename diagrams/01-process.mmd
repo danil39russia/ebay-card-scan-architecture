@@ -1,0 +1,40 @@
+---
+title: От снимка коллекционной карты до черновика
+---
+flowchart TB
+  subgraph seller["Продавец"]
+    step_start(("Продавец начал сканирование"))
+    step_scan("Снять карту и указать игру")
+    step_review("Сверить издание, номер и покрытие")
+    step_exact{"Есть точное совпадение?"}
+    step_manual("Ввести данные карты вручную")
+    step_merge{"×"}
+    step_open("Открыть черновик")
+    step_end(("Черновик доступен продавцу"))
+  end
+  subgraph system["Система подбора карты"]
+    step_call("Запросить подбор у ML-сервиса")
+    step_eligible{"Есть ответ за 2 с, варианты и p₁ ≥ 0,85?"}
+    step_offer("Показать до трёх вариантов")
+    step_form("Открыть форму ручного ввода")
+    step_draft("Создать черновик")
+    step_outcome("Записать исход для разметки")
+  end
+  step_start --> step_scan
+  step_scan --> step_call
+  step_call --> step_eligible
+  step_eligible -->|Да| step_offer
+  step_eligible -->|Нет / ошибка| step_form
+  step_offer --> step_review
+  step_review --> step_exact
+  step_exact -->|Да| step_merge
+  step_exact -->|Нет| step_form
+  step_form --> step_manual
+  step_manual --> step_merge
+  step_merge --> step_draft
+  step_draft --> step_outcome
+  step_outcome --> step_open
+  step_open --> step_end
+  feedback_note["Журнал сканов хранит варианты и выбор продавца. Платформа ML отбирает сканы с разрешением на разметку. После проверки экспертом пара «снимок — ID издания» попадает в выборку следующего выпуска."]
+  step_outcome -.- feedback_note
+  style step_end stroke-width:4px

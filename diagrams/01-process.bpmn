@@ -1,0 +1,256 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_CardScan" targetNamespace="urn:course:card-scan">
+  <bpmn:process id="ScanProcess" name="От снимка коллекционной карты до черновика" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="seller" name="Продавец">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>scan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>exact</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>manual</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>open</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="system" name="Система подбора карты">
+        <bpmn:flowNodeRef>call</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>eligible</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>offer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>form</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>draft</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>outcome</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Продавец начал сканирование">
+      <bpmn:outgoing>flow_start_scan</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="scan" name="Снять карту и указать игру">
+      <bpmn:incoming>flow_start_scan</bpmn:incoming>
+      <bpmn:outgoing>flow_scan_call</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="call" name="Запросить подбор у ML-сервиса">
+      <bpmn:incoming>flow_scan_call</bpmn:incoming>
+      <bpmn:outgoing>flow_call_eligible</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="eligible" name="Есть ответ за 2 с, варианты и p₁ ≥ 0,85?" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_call_eligible</bpmn:incoming>
+      <bpmn:outgoing>flow_eligible_offer</bpmn:outgoing>
+      <bpmn:outgoing>flow_eligible_form</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="offer" name="Показать до трёх вариантов">
+      <bpmn:incoming>flow_eligible_offer</bpmn:incoming>
+      <bpmn:outgoing>flow_offer_review</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="review" name="Сверить издание, номер и покрытие">
+      <bpmn:incoming>flow_offer_review</bpmn:incoming>
+      <bpmn:outgoing>flow_review_exact</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="exact" name="Есть точное совпадение?" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_review_exact</bpmn:incoming>
+      <bpmn:outgoing>flow_exact_merge</bpmn:outgoing>
+      <bpmn:outgoing>flow_exact_form</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="form" name="Открыть форму ручного ввода">
+      <bpmn:incoming>flow_eligible_form</bpmn:incoming>
+      <bpmn:incoming>flow_exact_form</bpmn:incoming>
+      <bpmn:outgoing>flow_form_manual</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="manual" name="Ввести данные карты вручную">
+      <bpmn:incoming>flow_form_manual</bpmn:incoming>
+      <bpmn:outgoing>flow_manual_merge</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="merge" gatewayDirection="Converging">
+      <bpmn:incoming>flow_exact_merge</bpmn:incoming>
+      <bpmn:incoming>flow_manual_merge</bpmn:incoming>
+      <bpmn:outgoing>flow_merge_draft</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="draft" name="Создать черновик">
+      <bpmn:incoming>flow_merge_draft</bpmn:incoming>
+      <bpmn:outgoing>flow_draft_outcome</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="outcome" name="Записать исход для разметки">
+      <bpmn:incoming>flow_draft_outcome</bpmn:incoming>
+      <bpmn:outgoing>flow_outcome_open</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="open" name="Открыть черновик">
+      <bpmn:incoming>flow_outcome_open</bpmn:incoming>
+      <bpmn:outgoing>flow_open_end</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="end" name="Черновик доступен продавцу">
+      <bpmn:incoming>flow_open_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="flow_start_scan" sourceRef="start" targetRef="scan" />
+    <bpmn:sequenceFlow id="flow_scan_call" sourceRef="scan" targetRef="call" />
+    <bpmn:sequenceFlow id="flow_call_eligible" sourceRef="call" targetRef="eligible" />
+    <bpmn:sequenceFlow id="flow_eligible_offer" sourceRef="eligible" targetRef="offer" name="Да" />
+    <bpmn:sequenceFlow id="flow_eligible_form" sourceRef="eligible" targetRef="form" name="Нет / ошибка" />
+    <bpmn:sequenceFlow id="flow_offer_review" sourceRef="offer" targetRef="review" />
+    <bpmn:sequenceFlow id="flow_review_exact" sourceRef="review" targetRef="exact" />
+    <bpmn:sequenceFlow id="flow_exact_merge" sourceRef="exact" targetRef="merge" name="Да" />
+    <bpmn:sequenceFlow id="flow_exact_form" sourceRef="exact" targetRef="form" name="Нет" />
+    <bpmn:sequenceFlow id="flow_form_manual" sourceRef="form" targetRef="manual" />
+    <bpmn:sequenceFlow id="flow_manual_merge" sourceRef="manual" targetRef="merge" />
+    <bpmn:sequenceFlow id="flow_merge_draft" sourceRef="merge" targetRef="draft" />
+    <bpmn:sequenceFlow id="flow_draft_outcome" sourceRef="draft" targetRef="outcome" />
+    <bpmn:sequenceFlow id="flow_outcome_open" sourceRef="outcome" targetRef="open" />
+    <bpmn:sequenceFlow id="flow_open_end" sourceRef="open" targetRef="end" />
+    <bpmn:textAnnotation id="feedback_note">
+      <bpmn:text>Журнал сканов хранит варианты и выбор продавца. Платформа ML отбирает сканы с разрешением на разметку. После проверки экспертом пара «снимок — ID издания» попадает в выборку следующего выпуска.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="feedback_link" sourceRef="outcome" targetRef="feedback_note" />
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="pool" name="eBay · Scan to list" processRef="ScanProcess" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="ProcessDiagram" name="От снимка коллекционной карты до черновика">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="di_pool" bpmnElement="pool" isHorizontal="false">
+        <dc:Bounds x="30" y="72" width="900" height="1108" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_seller" bpmnElement="seller" isHorizontal="false">
+        <dc:Bounds x="30" y="102" width="452" height="1078" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_system" bpmnElement="system" isHorizontal="false">
+        <dc:Bounds x="482" y="102" width="448" height="1078" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_start" bpmnElement="start">
+        <dc:Bounds x="215" y="176" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="121" y="146" width="226" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_scan" bpmnElement="scan">
+        <dc:Bounds x="110" y="248" width="248" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_call" bpmnElement="call">
+        <dc:Bounds x="574" y="248" width="272" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_eligible" bpmnElement="eligible" isMarkerVisible="true">
+        <dc:Bounds x="684" y="372" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="493" y="375" width="180" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_offer" bpmnElement="offer">
+        <dc:Bounds x="574" y="473" width="272" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_review" bpmnElement="review">
+        <dc:Bounds x="110" y="473" width="248" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_exact" bpmnElement="exact" isMarkerVisible="true">
+        <dc:Bounds x="208" y="592" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="251" y="552" width="224" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_form" bpmnElement="form">
+        <dc:Bounds x="574" y="708" width="272" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_manual" bpmnElement="manual">
+        <dc:Bounds x="110" y="708" width="248" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_merge" bpmnElement="merge" isMarkerVisible="true">
+        <dc:Bounds x="208" y="841" width="52" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_draft" bpmnElement="draft">
+        <dc:Bounds x="574" y="835" width="272" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_outcome" bpmnElement="outcome">
+        <dc:Bounds x="574" y="965" width="272" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_open" bpmnElement="open">
+        <dc:Bounds x="110" y="965" width="248" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_end" bpmnElement="end">
+        <dc:Bounds x="215" y="1084" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="91" y="1135" width="285" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_feedback_note" bpmnElement="feedback_note">
+        <dc:Bounds x="500" y="1062" width="418" height="106" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="di_feedback_link" bpmnElement="feedback_link">
+        <di:waypoint x="710" y="1029" />
+        <di:waypoint x="710" y="1062" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_start_scan" bpmnElement="flow_start_scan">
+        <di:waypoint x="234" y="214" />
+        <di:waypoint x="234" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_scan_call" bpmnElement="flow_scan_call">
+        <di:waypoint x="358" y="280" />
+        <di:waypoint x="574" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_call_eligible" bpmnElement="flow_call_eligible">
+        <di:waypoint x="710" y="312" />
+        <di:waypoint x="710" y="372" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_eligible_offer" bpmnElement="flow_eligible_offer">
+        <di:waypoint x="710" y="424" />
+        <di:waypoint x="710" y="473" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="720" y="440" width="48" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_eligible_form" bpmnElement="flow_eligible_form">
+        <di:waypoint x="736" y="398" />
+        <di:waypoint x="896" y="398" />
+        <di:waypoint x="896" y="740" />
+        <di:waypoint x="846" y="740" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="762" y="362" width="131" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_offer_review" bpmnElement="flow_offer_review">
+        <di:waypoint x="574" y="505" />
+        <di:waypoint x="358" y="505" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_review_exact" bpmnElement="flow_review_exact">
+        <di:waypoint x="234" y="537" />
+        <di:waypoint x="234" y="592" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_exact_merge" bpmnElement="flow_exact_merge">
+        <di:waypoint x="208" y="618" />
+        <di:waypoint x="66" y="618" />
+        <di:waypoint x="66" y="867" />
+        <di:waypoint x="208" y="867" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="104" y="584" width="58" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_exact_form" bpmnElement="flow_exact_form">
+        <di:waypoint x="260" y="618" />
+        <di:waypoint x="628" y="618" />
+        <di:waypoint x="628" y="708" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="374" y="584" width="60" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_form_manual" bpmnElement="flow_form_manual">
+        <di:waypoint x="574" y="751" />
+        <di:waypoint x="358" y="751" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_manual_merge" bpmnElement="flow_manual_merge">
+        <di:waypoint x="234" y="772" />
+        <di:waypoint x="234" y="841" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_merge_draft" bpmnElement="flow_merge_draft">
+        <di:waypoint x="260" y="867" />
+        <di:waypoint x="574" y="867" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_draft_outcome" bpmnElement="flow_draft_outcome">
+        <di:waypoint x="710" y="899" />
+        <di:waypoint x="710" y="965" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_outcome_open" bpmnElement="flow_outcome_open">
+        <di:waypoint x="574" y="997" />
+        <di:waypoint x="358" y="997" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_flow_open_end" bpmnElement="flow_open_end">
+        <di:waypoint x="234" y="1029" />
+        <di:waypoint x="234" y="1084" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg font-family="Arial, Helvetica, sans-serif" role="img" xmlns="http://www.w3.org/2000/svg" width="960" height="1252" viewBox="0 0 960 1252">
+  <title>BPMN · От снимка коллекционной карты до черновика</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#506778" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="1252" fill="white" stroke="none" />
+  <rect x="29" y="21" width="5" height="28" fill="#14665f" stroke="none" />
+  <text x="47" y="44.5" text-anchor="start" font-size="25" font-weight="700" fill="#172f3d">BPMN · От снимка коллекционной карты до черновика</text>
+  <rect x="30.0" y="72.0" width="900.0" height="1108.0" fill="#e4f2ef" stroke="#92a4ad" />
+  <text x="480.0" y="93.44" text-anchor="middle" font-size="16" font-weight="700" fill="#172f3d">eBay · Scan to list</text>
+  <rect x="30.0" y="102.0" width="452.0" height="1078.0" fill="#fafcfc" stroke="#92a4ad" />
+  <text x="256.0" y="123.44" text-anchor="middle" font-size="16" font-weight="700" fill="#172f3d">Продавец</text>
+  <rect x="482.0" y="102.0" width="448.0" height="1078.0" fill="#fafcfc" stroke="#92a4ad" />
+  <text x="706.0" y="123.44" text-anchor="middle" font-size="16" font-weight="700" fill="#172f3d">Система подбора карты</text>
+  <path d="M512.0,1062.0 H500.0 V1168.0 H512.0" fill="none" stroke="#506778" />
+  <text x="514.0" y="1092.76" text-anchor="start" font-size="14" font-weight="400" fill="#172f3d">Журнал сканов хранит варианты и выбор продавца.</text>
+  <text x="514.0" y="1110.76" text-anchor="start" font-size="14" font-weight="400" fill="#172f3d">Платформа ML отбирает сканы с разрешением на</text>
+  <text x="514.0" y="1128.76" text-anchor="start" font-size="14" font-weight="400" fill="#172f3d">разметку. После проверки экспертом пара «снимок —</text>
+  <text x="514.0" y="1146.76" text-anchor="start" font-size="14" font-weight="400" fill="#172f3d">ID издания» попадает в выборку следующего выпуска.</text>
+  <polyline points="710,1029 710,1062" fill="none" stroke="#506778" stroke-dasharray="3 4" />
+  <polyline points="234,214 234,248" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="358,280 574,280" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="710,312 710,372" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="710,424 710,473" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="744.0" y="455.1" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">Да</text>
+  <polyline points="736,398 896,398 896,740 846,740" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="827.5" y="379.6" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">Нет / ошибка</text>
+  <polyline points="574,505 358,505" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="234,537 234,592" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="208,618 66,618 66,867 208,867" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="133.0" y="599.1" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">Да</text>
+  <polyline points="260,618 628,618 628,708" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="404.0" y="599.1" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">Нет</text>
+  <polyline points="574,751 358,751" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="234,772 234,841" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="260,867 574,867" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="710,899 710,965" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="574,997 358,997" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="234,1029 234,1084" fill="none" stroke="#506778" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <circle cx="234.0" cy="195.0" r="19.0" fill="white" stroke="#172f3d" stroke-width="1.8" />
+  <text x="234.0" y="152.6" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">Продавец начал</text>
+  <text x="234.0" y="171.6" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">сканирование</text>
+  <rect x="110.0" y="248.0" width="248.0" height="64.0" fill="#edf2f7" stroke="#627a89" rx="10" stroke-width="1.6" />
+  <text x="234.0" y="275.28" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">Снять карту и указать</text>
+  <text x="234.0" y="296.28" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">игру</text>
+  <rect x="574.0" y="248.0" width="272.0" height="64.0" fill="#e4f2ef" stroke="#14665f" rx="10" stroke-width="1.6" />
+  <text x="710.0" y="275.28" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">Запросить подбор у ML-</text>
+  <text x="710.0" y="296.28" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">сервиса</text>
+  <polygon points="710.0,372.0 736.0,398.0 710.0,424.0 684.0,398.0" fill="#fff3d7" stroke="#86662b" stroke-width="1.8" />
+  <text x="710.0" y="406.5" text-anchor="middle" font-size="25" font-weight="700" fill="#172f3d">×</text>
+  <text x="583.0" y="382.1" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">Есть ответ за 2 с,</text>
+  <text x="583.0" y="401.1" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">варианты и p₁ ≥</text>
+  <text x="583.0" y="420.1" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">0,85?</text>
+  <rect x="574.0" y="473.0" width="272.0" height="64.0" fill="#e4f2ef" stroke="#14665f" rx="10" stroke-width="1.6" />
+  <text x="710.0" y="510.78" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">Показать до трёх вариантов</text>
+  <rect x="110.0" y="473.0" width="248.0" height="64.0" fill="#edf2f7" stroke="#627a89" rx="10" stroke-width="1.6" />
+  <text x="234.0" y="500.28" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">Сверить издание, номер и</text>
+  <text x="234.0" y="521.28" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">покрытие</text>
+  <polygon points="234.0,592.0 260.0,618.0 234.0,644.0 208.0,618.0" fill="#fff3d7" stroke="#86662b" stroke-width="1.8" />
+  <text x="234.0" y="626.5" text-anchor="middle" font-size="25" font-weight="700" fill="#172f3d">×</text>
+  <text x="363.0" y="577.1" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">Есть точное совпадение?</text>
+  <rect x="574.0" y="708.0" width="272.0" height="64.0" fill="#e4f2ef" stroke="#14665f" rx="10" stroke-width="1.6" />
+  <text x="710.0" y="745.78" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">Открыть форму ручного ввода</text>
+  <rect x="110.0" y="708.0" width="248.0" height="64.0" fill="#edf2f7" stroke="#627a89" rx="10" stroke-width="1.6" />
+  <text x="234.0" y="735.28" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">Ввести данные карты</text>
+  <text x="234.0" y="756.28" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">вручную</text>
+  <polygon points="234.0,841.0 260.0,867.0 234.0,893.0 208.0,867.0" fill="#fff3d7" stroke="#86662b" stroke-width="1.8" />
+  <text x="234.0" y="875.5" text-anchor="middle" font-size="25" font-weight="700" fill="#172f3d">×</text>
+  <rect x="574.0" y="835.0" width="272.0" height="64.0" fill="#e4f2ef" stroke="#14665f" rx="10" stroke-width="1.6" />
+  <text x="710.0" y="872.78" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">Создать черновик</text>
+  <rect x="574.0" y="965.0" width="272.0" height="64.0" fill="#e4f2ef" stroke="#14665f" rx="10" stroke-width="1.6" />
+  <text x="710.0" y="1002.78" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">Записать исход для разметки</text>
+  <rect x="110.0" y="965.0" width="248.0" height="64.0" fill="#edf2f7" stroke="#627a89" rx="10" stroke-width="1.6" />
+  <text x="234.0" y="1002.78" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3d">Открыть черновик</text>
+  <circle cx="234.0" cy="1103.0" r="19.0" fill="white" stroke="#172f3d" stroke-width="4" />
+  <text x="233.5" y="1151.1" text-anchor="middle" font-size="15" font-weight="400" fill="#172f3d">Черновик доступен продавцу</text>
+  <text x="35" y="1219.1" text-anchor="start" font-size="15" font-weight="400" fill="#506778">Тонкий круг — начало, жирный — конец. Ромб × выбирает одну ветку или объединяет пути.</text>
+</svg>
